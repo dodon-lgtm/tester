@@ -1,0 +1,652 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden
+}
+
+#root {
+    width: 680px;
+    height: 620px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace
+}
+
+#gc {
+    width: 680px;
+    height: 620px;
+    display: flex;
+    position: relative
+}
+
+#lp {
+    width: 130px;
+    background: #06060f;
+    border-right: 1px solid #1a2a4a;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0
+}
+
+.lp-label {
+    font-size: 8px;
+    color: #2a4a7a;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1px
+}
+
+.lp-val {
+    font-family: 'Orbitron';
+    font-size: 16px;
+    color: #00d4ff;
+    font-weight: 700
+}
+
+.lp-block {
+    padding: 7px 8px;
+    background: rgba(0, 100, 200, 0.06);
+    border: 1px solid #0f2040;
+    border-radius: 3px
+}
+
+#hpRow {
+    display: flex;
+    gap: 3px;
+    margin-top: 2px
+}
+
+.hrt {
+    font-size: 13px;
+    color: #ff3a5c
+}
+
+.hrt.off {
+    color: #2a1020
+}
+
+#bossSec {
+    display: none
+}
+
+#bossTrack {
+    height: 8px;
+    background: #1a0018;
+    border: 1px solid #5a0025;
+    border-radius: 2px;
+    margin-top: 5px;
+    overflow: hidden
+}
+
+#bossBar {
+    height: 100%;
+    background: #ff1040;
+    transition: width .15s;
+    border-radius: 2px
+}
+
+#puList {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 20px
+}
+
+.pu-tag {
+    font-size: 9px;
+    color: #00cc66;
+    background: rgba(0, 200, 100, 0.06);
+    border: 1px solid #0a3a18;
+    border-radius: 2px;
+    padding: 3px 5px;
+    display: none
+}
+
+.pu-tag.on {
+    display: block
+}
+
+#shopTrig {
+    margin-top: auto;
+    padding: 7px;
+    background: rgba(255, 170, 0, 0.07);
+    border: 1px solid #6a4500;
+    border-radius: 3px;
+    font-family: 'Orbitron';
+    font-size: 9px;
+    color: #ffaa00;
+    text-align: center;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background .15s
+}
+
+#shopTrig:hover {
+    background: rgba(255, 170, 0, 0.15)
+}
+
+.sep {
+    border: none;
+    border-top: 1px solid #0f1f3a;
+    margin: 2px 0
+}
+
+#ga {
+    width: 400px;
+    height: 620px;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    flex-shrink: 0
+}
+
+#starCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none
+}
+
+#rp {
+    width: 150px;
+    background: #06060f;
+    border-left: 1px solid #1a2a4a;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0
+}
+
+.rp-label {
+    font-size: 8px;
+    color: #2a4a7a;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px
+}
+
+.buff-slot {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 7px;
+    border: 1px solid #0f2040;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.02)
+}
+
+.buff-slot.on {
+    border-color: #00cc66;
+    background: rgba(0, 200, 100, 0.06)
+}
+
+.buff-ico {
+    font-size: 15px;
+    width: 20px;
+    text-align: center
+}
+
+.buff-info {
+    flex: 1
+}
+
+.buff-name {
+    font-size: 8px;
+    color: #4a6a4a;
+    text-transform: uppercase;
+    letter-spacing: .5px
+}
+
+.buff-timer {
+    font-family: 'Orbitron';
+    font-size: 10px;
+    color: #00cc66
+}
+
+#imgConfig {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 4px
+}
+
+.img-row {
+    display: flex;
+    align-items: center;
+    gap: 6px
+}
+
+.img-row label {
+    font-size: 8px;
+    color: #4a6a8a;
+    width: 38px;
+    flex-shrink: 0;
+    text-transform: uppercase
+}
+
+.img-row input[type=file] {
+    display: none
+}
+
+.img-pick {
+    font-size: 8px;
+    color: #2a5a8a;
+    background: #040810;
+    border: 1px solid #0f2040;
+    border-radius: 2px;
+    padding: 3px 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color .15s
+}
+
+.img-pick:hover {
+    border-color: #00d4ff;
+    color: #00d4ff
+}
+
+.img-thumb {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    border: 1px solid #1a2a4a;
+    border-radius: 2px;
+    display: none
+}
+
+/* Aturan dasar agar gambar skin pas di kotak player */
+#player.has-css-skin {
+    font-size: 0 !important;
+    /* Menyembunyikan emoji bawaan jika pakai skin CSS */
+    width: 28px;
+    height: 28px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* --- DAFTAR SKIN DARI CSS --- */
+.skin-s0 {
+    background-image: url('assets/fighter.png');
+    /* Ganti dengan gambar kamu */
+}
+
+.skin-s1 {
+    background-image: url('assets/falcon.png');
+}
+
+.skin-s2 {
+    background-image: url('assets/demon.png');
+}
+
+.skin-s3 {
+    background-image: url('assets/phantom.png');
+}
+
+/* .skin-s4 {
+    background-image: url('assets/titan.png');
+}
+
+.skin-s5 {
+    background-image: url('assets/divine.png');
+} */
+
+#player {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+    font-size: 28px;
+    line-height: 1;
+    user-select: none
+}
+
+.enemy-el {
+    position: absolute;
+    z-index: 8;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1
+}
+
+.boss-el {
+    position: absolute;
+    z-index: 9;
+    pointer-events: none;
+    user-select: none;
+    text-align: center;
+    line-height: 1
+}
+
+.bullet {
+    position: absolute;
+    width: 4px;
+    height: 13px;
+    background: #00ffcc;
+    border-radius: 2px;
+    z-index: 7;
+    pointer-events: none;
+    box-shadow: 0 0 5px #00ffcc
+}
+
+.ebullet {
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    background: #ff3050;
+    border-radius: 2px;
+    z-index: 7;
+    pointer-events: none;
+    box-shadow: 0 0 5px #ff3050
+}
+
+.pu-drop {
+    position: absolute;
+    z-index: 11;
+    font-size: 16px;
+    pointer-events: none;
+    user-select: none;
+    animation: bob .6s ease-in-out infinite alternate
+}
+
+@keyframes bob {
+    from {
+        transform: translateY(0)
+    }
+
+    to {
+        transform: translateY(-4px)
+    }
+}
+
+.expl {
+    position: absolute;
+    z-index: 15;
+    font-size: 18px;
+    pointer-events: none;
+    animation: pop .35s ease-out forwards
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(.4);
+        opacity: 1
+    }
+
+    100% {
+        transform: scale(2.2);
+        opacity: 0
+    }
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 50;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(0, 0, 15, .96)
+}
+
+.overlay.show {
+    display: flex
+}
+
+.ov-title {
+    font-family: 'Orbitron';
+    font-size: 30px;
+    font-weight: 700;
+    color: #00d4ff;
+    letter-spacing: 3px;
+    text-align: center
+}
+
+.ov-sub {
+    font-size: 10px;
+    color: #2a4a7a;
+    letter-spacing: 2px;
+    text-transform: uppercase
+}
+
+.ov-btn {
+    font-family: 'Orbitron';
+    font-size: 11px;
+    padding: 10px 26px;
+    background: transparent;
+    border: 1px solid #00d4ff;
+    color: #00d4ff;
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background .15s
+}
+
+.ov-btn:hover {
+    background: rgba(0, 200, 255, .12)
+}
+
+.ov-btn.red {
+    border-color: #ff3050;
+    color: #ff3050
+}
+
+.ov-btn.red:hover {
+    background: rgba(255, 50, 60, .12)
+}
+
+.ctrl-hint {
+    font-size: 10px;
+    color: #1a3a5a;
+    line-height: 2;
+    text-align: center;
+    margin-top: 4px
+}
+
+#shopPanel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    background: #040810;
+    border-left: 1px solid #1a2a4a;
+    z-index: 40;
+
+    /* DEFAULT: Sembunyikan total tanpa animasi agar tidak memblokir tombol lain */
+    display: none;
+
+    flex-direction: column;
+    padding: 10px 8px;
+    gap: 6px;
+    overflow-y: auto;
+}
+
+#shopPanel.open {
+    display: flex !important;
+
+}
+
+/* Aturan dasar agar gambar Boss pas di kotaknya */
+.boss-el.has-css-boss {
+    font-size: 0 !important;
+    /* Menyembunyikan emoji bawaan Boss */
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* --- DAFTAR GAMBAR BOSS DARI CSS --- */
+.boss-skin-b1 {
+    background-image: url('assets/boss1.png');
+    /* Ganti dengan path gambar Boss 1 kamu */
+}
+
+.boss-skin-b2 {
+    background-image: url('assets/boss2.png');
+    /* Ganti dengan path gambar Boss 2 kamu */
+}
+
+.boss-skin-b3 {
+    background-image: url('assets/boss3.png');
+    /* Ganti dengan path gambar Boss 3 kamu */
+}
+
+.boss-skin-b4 {
+    background-image: url('assets/boss4.png');
+    /* Ganti dengan path gambar Boss 4 kamu */
+}
+
+.sp-title {
+    font-family: 'Orbitron';
+    font-size: 11px;
+    color: #ffaa00;
+    letter-spacing: 1px;
+    text-align: center;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #1a2a4a
+}
+
+.sp-sec {
+    font-size: 8px;
+    color: #2a4a7a;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px
+}
+
+.sp-coins {
+    font-family: 'Orbitron';
+    font-size: 10px;
+    color: #ffaa00;
+    text-align: center;
+    margin-bottom: 2px
+}
+
+.si {
+    border: 1px solid #0f2040;
+    border-radius: 3px;
+    padding: 6px 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all .15s
+}
+
+.si:hover {
+    border-color: #00d4ff;
+    background: rgba(0, 200, 255, .05)
+}
+
+.si.sel {
+    border-color: #ffaa00;
+    background: rgba(255, 170, 0, .05)
+}
+
+.si.owned {
+    border-color: #0a3a18
+}
+
+.si-ico {
+    font-size: 18px;
+    flex-shrink: 0
+}
+
+.si-info {
+    flex: 1;
+    min-width: 0
+}
+
+.si-name {
+    font-size: 8px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: .5px
+}
+
+.si-cost {
+    font-family: 'Orbitron';
+    font-size: 9px;
+    color: #ffaa00
+}
+
+.si-cost.free {
+    color: #00cc66
+}
+
+#closeShop {
+    margin-top: auto;
+    padding: 6px;
+    background: rgba(255, 50, 60, .07);
+    border: 1px solid #5a1020;
+    border-radius: 3px;
+    font-family: 'Orbitron';
+    font-size: 9px;
+    color: #ff3050;
+    text-align: center;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background .15s;
+    flex-shrink: 0
+}
+
+#closeShop:hover {
+    background: rgba(255, 50, 60, .15)
+}
+
+#banner {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Orbitron';
+    font-size: 16px;
+    color: #ffaa00;
+    z-index: 30;
+    pointer-events: none;
+    display: none;
+    text-align: center;
+    line-height: 1.7;
+    white-space: nowrap
+}
+
+#msg {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Orbitron';
+    font-size: 11px;
+    color: #00cc66;
+    z-index: 30;
+    pointer-events: none;
+    display: none;
+    text-align: center;
+    white-space: nowrap
+}

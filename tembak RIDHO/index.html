@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASPACE — Galactic Defense Force</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="root">
+    <div id="gc">
+
+      <div id="lp">
+        <div
+          style="font-family:'Orbitron';font-size:13px;color:#00d4ff;letter-spacing:2px;text-align:center;padding-bottom:7px;border-bottom:1px solid #0f2040">
+          ASPACE</div>
+        <div class="lp-block">
+          <div class="lp-label">Score</div>
+          <div class="lp-val" id="scoreDisp">0</div>
+        </div>
+        <div class="lp-block">
+          <div class="lp-label">Level</div>
+          <div class="lp-val" id="levelDisp">1</div>
+        </div>
+        <div class="lp-block">
+          <div class="lp-label">Lives</div>
+          <div id="hpRow"></div>
+        </div>
+        <div class="lp-block" id="bossSec">
+          <div style="font-size:8px;color:#ff3050;letter-spacing:1px;text-transform:uppercase">Boss HP</div>
+          <div id="bossTrack">
+            <div id="bossBar"></div>
+          </div>
+        </div>
+        <div class="lp-block">
+          <div class="lp-label">Coins</div>
+          <div class="lp-val" id="coinsDisp" style="color:#ffaa00">0</div>
+        </div>
+        <div class="lp-block">
+          <div class="lp-label">Buffs</div>
+          <div id="puList">
+            <div class="pu-tag" id="pt-double">⚡ Double</div>
+            <div class="pu-tag" id="pt-shield">⚓ Shield</div>
+            <div class="pu-tag" id="pt-rapid">💥 Rapid</div>
+            <div class="pu-tag" id="pt-triple">🌟 Triple</div>
+          </div>
+        </div>
+        <div id="shopTrig" onclick="toggleShop()">⚙ SHOP</div>
+      </div>
+
+      <div id="ga">
+        <canvas id="starCanvas" width="400" height="620"></canvas>
+        <div id="player"></div>
+        <div id="banner"></div>
+        <div id="msg"></div>
+        <div class="overlay show" id="startOv">
+          <div class="ov-title">ASPACE</div>
+          <div class="ov-sub">Galactic Defense Force</div>
+          <div class="ov-btn" onclick="startGame()">▶ LAUNCH</div>
+          <div class="ctrl-hint">← → Move &nbsp;|&nbsp; Space Fire<br>Destroy enemies · Collect coins<br>Survive all
+            boss waves</div>
+        </div>
+        <div class="overlay" id="endOv">
+          <div class="ov-title" id="endTitle" style="color:#ff3050">GAME OVER</div>
+          <div style="font-family:'Orbitron';font-size:13px;color:#ffaa00" id="endScore"></div>
+          <div class="ov-btn red" onclick="location.reload()">↺ RESTART</div>
+        </div>
+      </div>
+
+      <div id="rp">
+        <div
+          style="font-family:'Orbitron';font-size:9px;color:#2a4a7a;letter-spacing:1.5px;text-align:center;padding-bottom:6px;border-bottom:1px solid #0f2040">
+          BUFFS</div>
+        <div class="buff-slot" id="bs-double">
+          <div class="buff-ico">⚡</div>
+          <div class="buff-info">
+            <div class="buff-name">Double</div>
+            <div class="buff-timer" id="bt-double">-</div>
+          </div>
+        </div>
+        <div class="buff-slot" id="bs-shield">
+          <div class="buff-ico">⚓</div>
+          <div class="buff-info">
+            <div class="buff-name">Shield</div>
+            <div class="buff-timer" id="bt-shield">-</div>
+          </div>
+        </div>
+        <div class="buff-slot" id="bs-rapid">
+          <div class="buff-ico">💥</div>
+          <div class="buff-info">
+            <div class="buff-name">Rapid</div>
+            <div class="buff-timer" id="bt-rapid">-</div>
+          </div>
+        </div>
+        <div class="buff-slot" id="bs-triple">
+          <div class="buff-ico">🌟</div>
+          <div class="buff-info">
+            <div class="buff-name">Triple</div>
+            <div class="buff-timer" id="bt-triple">-</div>
+          </div>
+        </div>
+        <hr class="sep" style="margin-top:8px">
+      </div>
+      <div id="shopPanel">
+        <div class="sp-title">⚙ SHOP</div>
+        <div class="sp-coins">🪙 <span id="spCoins">0</span></div>
+        <div class="sp-sec">Skins</div>
+        <div id="spSkins"></div>
+        <div class="sp-sec" style="margin-top:6px">Power-Ups</div>
+        <div id="spPU"></div>
+        <div id="closeShop" onclick="toggleShop()">✕ CLOSE</div>
+      </div>
+
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
